@@ -1,0 +1,79 @@
+{% load static %}
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <a href="{% url 'index' %}">
+        <img src="{% static 'img/logo_actualizado.png' %}" alt="IzyAcademy" height="48">
+      </a>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      
+      <ul>
+        <!-- 
+        <li class="dropdown">
+          <button class="dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Rutas De Formación ▾
+          </button>
+          <ul class="dropdown-menu" role="menu">
+            <li role="none"><a role="menuitem" href="#">Científico De Datos</a></li>
+            <li role="none"><a role="menuitem" href="{% url 'ruta_net' %}">Ruta de Formación en .NET</a></li>
+            <li role="none"><a role="menuitem" href="#">Ruta de Formación en Automatización</a></li>
+          </ul>
+        </li>
+       -->
+        <div class="select-container">
+          <form action="" method="get">
+            <select
+              name="ruta"
+              class="route-select"
+              onchange="if(this.value) this.form.action = this.value, this.form.submit()"
+            >
+              <option value="" disabled selected>Rutas De Formación</option>
+              <option value="#">Científico De Datos</option>
+              <option value="{% url 'ruta_net' %}">Ruta de Formación en .NET</option>
+              <option value="#">Ruta de Formación en Automatización</option>
+            </select>
+          </form>
+        </div>
+        <li><a href="#">Cusos ▾</a></li>
+
+        <li><a href="#">Novedades</a></li>
+        <li><a href="#">Quiénes somos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-right">
+      <a href="#" class="icon-search" aria-label="Buscar">🔍</a>
+
+      {% if user.is_authenticated %}
+        <span class="welcome">Hola, {{ user.first_name|default:user.email }}</span>
+        <br>
+        <a href="{% url 'logout' %}" class="btn-link">Cerrar sesión</a>
+      {% else %}
+        <a href="#" id="openLogin" class="btn-link">Iniciar sesión</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- Modal de Login -->
+<div id="loginModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="loginTitle">
+  <div class="modal-content" role="document">
+    <button class="modal-close" id="closeLogin" aria-label="Cerrar">&times;</button>
+    <h2 id="loginTitle">Inicie sesión en su cuenta</h2>
+
+    <form method="post" action="{% url 'login' %}" id="loginForm">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_login_email">Correo electrónico</label>
+        <input id="id_login_email" type="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="id_login_password">Contraseña</label>
+        <input id="id_login_password" type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-primary">Acceder</button>
+    </form>
+  </div>
+</div>

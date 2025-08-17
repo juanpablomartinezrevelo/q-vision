@@ -1,0 +1,22 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block title %}Ruta .NET - IzyAcademy{% endblock %}
+{% block content %}
+
+
+<section class="section-icons container">
+  <h2>Aprende a construir</h2>
+  <div class="cards">
+    <div class="card"><img src="{% static 'img/app_web.webp' %}" alt=""><p>Aplicaciones Web</p></div>
+    <div class="card"><img src="{% static 'img/web_api.webp' %}" alt=""><p>Web API</p></div>
+    <div class="card"><img src="{% static 'img/apps_seguras.webp' %}" alt=""><p>Aplicaciones Seguras</p></div>
+  </div>
+</section>
+
+<section class="parallax">
+  <div class="content container">
+    <p>ASP.NET, el framework de desarrollo web que permite crear aplicaciones web potentes, seguras y escalables de manera fácil, rápida y eficiente.</p>
+    <h2 style="font-family:Nunito;font-size:22px;">COMIENZA TU VIAJE PARA CONVERTIRTE EN DESARROLLADOR</h2>
+  </div>
+</section>
+{% endblock %}

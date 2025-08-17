@@ -1,0 +1,143 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}IzyAcademy - Q-Vision{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- JS principal (defer) -->
+  <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+  {% include 'includes/header.html' %}
+
+  <main id="main-content">
+    {% if messages %}
+      <div class="messages-wrap">
+        {% for m in messages %}
+          <div class="message {{ m.tags }}">{{ m }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+      <div class="novedades">
+        <h2>Novedades</h2>
+        <div class="Bienvenidos">
+          <img src="{% static 'img/novedades-bienvenidos.jpg' %}" alt="Logo de certiprof">
+          <h3>Bienvenidos a IzyAcademy</h3>
+          <p>Nos complace darte la bienvenida a este innovador espacio educativo donde la 
+            excelencia académica se encuentra con la comodidad y flexibilidad. 
+            Aquí, tu aprendizaje es nuestra prioridad, y nuestro campus virtual 
+            está diseñado para ofrecerte una experiencia educativa enriquecedora 
+            desde la comodidad de tu hogar.</p>
+        </div>
+        <div class="generacion-comunidad">
+          <img src="{% static 'img/novedades-comunidad.jpg' %}" alt="comunidad">
+          <h3>Generación de Comunidad</h3>
+          <p>Nos complace generar vínculos sociales entre personas que comparten un mismo interés,
+             incentivar la construcción de un sentido de pertenencia y colaboración dentro de la 
+             comunidad.</p>
+        </div>
+        <div class="transferencia-conocimiento">
+          <img src="{% static 'img/novedades-conocimientos.jpg' %}" alt="conocimiento">
+          <h3>Transferencia de Conocimiento</h3>
+          <p>Nos apasiona compartir información, habilidades y experiencias con el objetivo de 
+            aplicar y aprovechar esta información para el desarrollo de las habilidades.</p>
+        </div>
+        <div class="certificaciones">
+          <img src="{% static 'img/novedades-certificaciones.jpg' %}" alt="certificaciones">
+          <h3>Certificaciones e insignias</h3>
+          <p>IzyAcademy te brinda certificaciones e insignias digitales para que compartas con 
+            avales los conocimientos adquiridos junto a nosotros.</p>
+        </div>
+        <div class="apropiacion">
+          <img src="{% static 'img/novedades-apropiacion.jpg' %}" alt="apropiacion-conocimiento">
+          <h3>Apropiación del conocimiento</h3>
+          <p>Desde IzyAcademy nos importa que adquieras, comprendas y asimiles el conocimiento, 
+            habilidades e ideas que creamos para ti y para la comunidad.</p>
+        </div>
+      </div>
+
+      <div class="aliados">
+        <div class="aliados-text">
+          <h2>Aliados</h2>
+          <p>Colaboramos con las mejores empresas y organizaciones para ofrecerte oportunidades únicas de aprendizaje y desarrollo profesional.</p>
+        </div>
+        <div class="aliados-img">
+          <img src="{% static 'img/certiprof.jpg' %}" alt="Logo de certiprof">
+          <img src="{% static 'img/arcitura.png' %}" alt="Logo de arcitura">
+          <img src="{% static 'img/Formarte.png' %}" alt="Logo de Formarte">
+          <img src="{% static 'img/credly.jpg' %}" alt="Logo de credly">
+          <img src="{% static 'img/scrumstudy.jpg' %}" alt="Logo de scrumstudy">
+          <img src="{% static 'img/intersoftware.jpg' %}" alt="Logo de intersoftware">
+          <img src="{% static 'img/brightest.png' %}" alt="Logo de brightest">
+          <img src="{% static 'img/sena.png' %}" alt="Logos de SENA">
+        </div>
+      </div>
+      
+      <div class="formulario">
+        <div class="img-form">
+          <img src="{% static 'img/formulario.jpg' %}" alt="Formulario de registro">
+        </div>
+        <div class="registro-form">
+          <h2>Regístrate</h2>
+          <form method="post" action="{% url 'register' %}" id="registroForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label for="id_first_name">Nombre</label>
+              <input id="id_first_name" type="text" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="id_last_name">Apellidos</label>
+              <input id="id_last_name" type="text" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="id_email">Correo electrónico</label>
+              <input id="id_email" type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="id_password1">Contraseña</label>
+              <input id="id_password1" type="password" name="password1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="id_password2">Confirmar contraseña</label>
+              <input id="id_password2" type="password" name="password2" required>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input id="id_registro_terms" type="checkbox" name="terms" required>
+                Acepto los términos y condiciones
+              </label>
+              <label>
+                <input id="id_registro_privacy" type="checkbox" name="privacy" required>
+                Acepto la política de tratamiento de datos
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary">Acceder</button>
+          </form>
+        </div>
+      </div>
+      
+  </main>
+
+  {% include 'includes/footer.html' %}
+</body>
+</html>
